@@ -1,0 +1,91 @@
+/* ==========================================================
+   responsive.css — Adaptation Mobile / Tablette / PC
+   Approche "mobile-first" pour les nouveaux blocs, + surcharges
+   desktop-first pour les composants déjà écrits ci-dessus.
+   ========================================================== */
+
+/* ------------------------- Tablette (<= 1024px) ------------------------- */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  :root { --sidebar-width: 220px; }
+}
+
+/* --------------------------- Mobile (<= 768px) --------------------------- */
+@media (max-width: 768px) {
+  :root { --navbar-height: 58px; }
+
+  /* La sidebar devient un panneau coulissant plein écran (off-canvas) */
+  .sidebar {
+    width: 82%;
+    max-width: 300px;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .sidebar-overlay.visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 90;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .navbar-menu-btn { display: inline-flex; }
+  .navbar-search { display: none; }
+
+  .page-content { padding: var(--space-md); }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header .btn { width: 100%; }
+
+  .kanban-board { flex-direction: column; overflow-x: visible; }
+  .kanban-column { width: 100%; max-height: none; }
+
+  .table-wrapper { border-radius: var(--radius-sm); }
+
+  .chat-bubble { max-width: 85%; }
+
+  .chart-card .recharts-wrapper,
+  .chart-card .recharts-responsive-container { max-height: 220px; }
+
+  .messages-layout { grid-template-columns: 1fr; }
+  .conversations-list { max-height: 260px; }
+
+
+
+  .auth-card { padding: var(--space-xl) var(--space-lg); }
+
+  .modal-box { padding: var(--space-lg); }
+}
+
+/* --------------------------- Très petit mobile (<= 380px) --------------------------- */
+@media (max-width: 380px) {
+  html { font-size: 14px; }
+  .dashboard-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* --------------------------- Grands écrans (>= 1600px) --------------------------- */
+@media (min-width: 1600px) {
+  .container { max-width: 1440px; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* --------------------------- Mode paysage mobile --------------------------- */
+@media (max-width: 768px) and (orientation: landscape) {
+  .chat-window { height: 85vh; }
+}
+
+/* --------------------------- Impression (rapports PDF) --------------------------- */
+@media print {
+  .sidebar, .navbar, .app-footer, .btn { display: none !important; }
+  .main-content { margin-left: 0; width: 100%; }
+}
